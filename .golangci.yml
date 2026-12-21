@@ -1,0 +1,31 @@
+version: "2"
+
+linters:
+  # "standard" = errcheck, govet, ineffassign, staticcheck, unused.
+  default: standard
+  enable:
+    - errorlint    # correct use of errors.Is / errors.As / %w
+    - gocritic     # broad style and correctness checks
+    - intrange     # suggest `for i := range n` (Go 1.22+)
+    - misspell
+    - modernize    # suggest newer stdlib idioms (slices, maps, min/max, ...)
+    - perfsprint   # cheaper alternatives to fmt.Sprintf where obvious
+    - revive       # successor to golint: naming and doc conventions
+    - unconvert
+    - usestdlibvars
+  settings:
+    misspell:
+      locale: UK
+    revive:
+      rules:
+        # Solutions are internal packages; don't demand doc comments.
+        - name: exported
+          disabled: true
+  exclusions:
+    presets:
+      - std-error-handling
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
