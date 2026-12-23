@@ -53,7 +53,7 @@ func parseInput(input string) []int {
 	for _, line := range lines {
 		n, err := strconv.Atoi(line)
 		if err != nil {
-			log.Fatal(err)
+			panic(err)
 		}
 		nums = append(nums, n)
 	}

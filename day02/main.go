@@ -49,7 +49,7 @@ func validateInput(input string) []byte {
 	bs := []byte(strings.TrimSpace(input))
 	for _, c := range bs {
 		if strings.IndexByte(sequence, c) < 0 {
-			log.Fatalf("unknown instruction %q", c)
+			panic(fmt.Sprintf("unknown instruction %q", c))
 		}
 	}
 	return bs
