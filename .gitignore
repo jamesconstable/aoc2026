@@ -30,8 +30,9 @@ go.work.sum
 .env
 
 # Editor/IDE
-# .idea/
-# .vscode/
+*.swp
+.idea/
+.vscode/
 
 # Advent of Code puzzle inputs are personal and the author asks that they
 # not be published. Examples in testdata/ are fine to commit.

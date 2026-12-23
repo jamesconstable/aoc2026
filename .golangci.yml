@@ -17,6 +17,7 @@ linters:
     misspell:
       locale: UK
     revive:
+      enable-default-rules: true
       rules:
         # Solutions are internal packages; don't demand doc comments.
         - name: exported
