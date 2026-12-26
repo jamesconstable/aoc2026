@@ -13,9 +13,8 @@ func TestPart1(t *testing.T) {
 		file string
 		want int
 	}{
-		{"example", "testdata/example.txt", 0}, // TODO: answer from the puzzle text
-		// Once solved, pin your real answer to catch regressions while refactoring:
-		// {"input", "input.txt", 0},
+		{"example", "testdata/example.txt", 6},
+		{"input", "input.txt", 246},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -27,16 +26,19 @@ func TestPart1(t *testing.T) {
 }
 
 func TestPart2(t *testing.T) {
+	example := alignment{anchors: [3]coord{{11, 20}, {10, 22}, {12, 20}}, target: 7}
 	tests := []struct {
-		name string
-		file string
-		want int
+		name  string
+		file  string
+		align alignment
+		want  coord
 	}{
-		{"example", "testdata/example.txt", 0}, // TODO: answer from the puzzle text
+		{"example", "testdata/example.txt", example, coord{12, 22}},
+		{"input", "input.txt", puzzleAlignment, coord{46, 38}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := part2(readInput(t, tt.file)); got != tt.want {
+			if got := part2(readInput(t, tt.file), tt.align); got != tt.want {
 				t.Errorf("part2() = %v, want %v", got, tt.want)
 			}
 		})
@@ -54,7 +56,7 @@ func BenchmarkPart1(b *testing.B) {
 func BenchmarkPart2(b *testing.B) {
 	input := readInput(b, "input.txt")
 	for b.Loop() {
-		part2(input)
+		part2(input, puzzleAlignment)
 	}
 }
 

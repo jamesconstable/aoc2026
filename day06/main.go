@@ -20,20 +20,28 @@ func main() {
 		log.Fatal(err)
 	}
 	fmt.Println("Part 1:", part1(string(input)))
-	fmt.Println("Part 2:", part2(string(input)))
+	fmt.Println("Part 2:", part2(string(input), puzzleAlignment))
 }
 
 func part1(input string) int {
 	return findCentre(parseManual(input))
 }
 
-func part2(input string) int {
-	fixed1 := coord{11, 20} // coord{47, 30}
-	fixed2 := coord{10, 22} // coord{29, 59}
-	fixed3 := coord{12, 20} // coord{56, 35}
-	graph := parseManual(input)
-	coordMap := assignCoordinates(graph)
-	c1, c2, c3, c2026 := coordMap[1], coordMap[2], coordMap[3], coordMap[7] // coordMap[2026]
+// alignment says where to pin lights 1, 2 and 3, and which light to locate.
+// The puzzle uses different values for the example and the real input.
+type alignment struct {
+	anchors [3]coord // positions of lights 1, 2 and 3
+	target  int
+}
+
+var puzzleAlignment = alignment{
+	anchors: [3]coord{{47, 30}, {29, 59}, {56, 35}},
+	target:  2026,
+}
+
+func part2(input string, a alignment) coord {
+	coordMap := assignCoordinates(parseManual(input))
+	c1, c2, c3, ct := coordMap[1], coordMap[2], coordMap[3], coordMap[a.target]
 
 	// There are only 8 different orientations for the grid to be in, so we can
 	// just try them all
@@ -41,16 +49,16 @@ func part2(input string) int {
 		for _, fn2 := range []coordFn{id, flipX} {
 			for _, fn3 := range []coordFn{id, flipY} {
 				t1, t2, t3 := fn1(fn2(fn3(c1))), fn1(fn2(fn3(c2))), fn1(fn2(fn3(c3)))
-				shift := coord{fixed1.x - t1.x, fixed1.y - t1.y}
-				if (coord{t2.x + shift.x, t2.y + shift.y} == fixed2) &&
-					(coord{t3.x + shift.x, t3.y + shift.y} == fixed3) {
-					t2026 := fn1(fn2(fn3(c2026)))
-					fmt.Println(coord{t2026.x + shift.x, t2026.y + shift.y})
+				shift := coord{a.anchors[0].x - t1.x, a.anchors[0].y - t1.y}
+				if (coord{t2.x + shift.x, t2.y + shift.y} == a.anchors[1]) &&
+					(coord{t3.x + shift.x, t3.y + shift.y} == a.anchors[2]) {
+					tt := fn1(fn2(fn3(ct)))
+					return coord{tt.x + shift.x, tt.y + shift.y}
 				}
 			}
 		}
 	}
-	return 0
+	panic("no orientation fits the anchors")
 }
 
 type coordFn func(coord) coord
@@ -106,6 +114,9 @@ func findCentre(graph map[int][]int) int {
 type coord struct {
 	x, y int
 }
+
+// String formats c the way the puzzle expects answers, e.g. "46,38".
+func (c coord) String() string { return fmt.Sprintf("%d,%d", c.x, c.y) }
 
 func assignCoordinates(graph map[int][]int) map[int]coord {
 	// Find a corner to start indexing from
