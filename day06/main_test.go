@@ -26,7 +26,10 @@ func TestPart1(t *testing.T) {
 }
 
 func TestPart2(t *testing.T) {
-	example := alignment{anchors: [3]coord{{11, 20}, {10, 22}, {12, 20}}, target: 7}
+	example := alignment{
+		anchors: [3]coord{{11, 20}, {10, 22}, {12, 20}},
+		target:  7,
+	}
 	tests := []struct {
 		name  string
 		file  string
